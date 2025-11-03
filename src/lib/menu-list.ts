@@ -1,9 +1,6 @@
 import {
-  Tag,
-  Users,
+  Home,
   Settings,
-  Bookmark,
-  SquarePen,
   LayoutGrid,
   LucideIcon
 } from "lucide-react";
@@ -34,9 +31,9 @@ export function getMenuList(pathname: string): Group[] {
       menus: [
         {
           href: "/dashboard",
-          label: "Dashboard",
-          active: pathname === "/dashboard", // ← Explicitar el active
-          icon: LayoutGrid,
+          label: "Home",
+          active: pathname === "/dashboard",
+          icon: Home,
           submenus: []
         }
       ]
@@ -45,35 +42,10 @@ export function getMenuList(pathname: string): Group[] {
       groupLabel: "Contents",
       menus: [
         {
-          href: "",
-          label: "Posts",
-          active: pathname.startsWith("/posts"), // ← Explicitar el active
-          icon: SquarePen,
-          submenus: [
-            {
-              href: "/posts",
-              label: "All Posts",
-              active: pathname === "/posts"
-            },
-            {
-              href: "/posts/new",
-              label: "New Post",
-              active: pathname === "/posts/new"
-            }
-          ]
-        },
-        {
-          href: "/categories",
-          label: "Categories",
-          active: pathname === "/categories", // ← Explicitar el active
-          icon: Bookmark,
-          submenus: []
-        },
-        {
-          href: "/tags",
-          label: "Tags",
-          active: pathname === "/tags", // ← Explicitar el active
-          icon: Tag,
+          href: "/templates",
+          label: "Templates",
+          active: pathname === "/templates",
+          icon: LayoutGrid,
           submenus: []
         }
       ]
@@ -82,16 +54,9 @@ export function getMenuList(pathname: string): Group[] {
       groupLabel: "Settings",
       menus: [
         {
-          href: "/users",
-          label: "Users",
-          active: pathname === "/users", // ← Explicitar el active
-          icon: Users,
-          submenus: []
-        },
-        {
           href: "/account",
           label: "Account",
-          active: pathname.startsWith("/account"), // ← Explicitar el active
+          active: pathname.startsWith("/account"),
           icon: Settings,
           submenus: []
         }

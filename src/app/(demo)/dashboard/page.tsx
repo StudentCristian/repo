@@ -22,21 +22,21 @@ import {
 import { useSidebar } from "@/hooks/use-sidebar";
 import { useStore } from "@/hooks/use-store";
 
-export default function DashboardPage() { // ← Cambio el nombre de la función
+export default function DashboardPage() {
   const { user, isLoaded } = useUser();
   const sidebar = useStore(useSidebar, (x) => x);
 
   if (!isLoaded) {
     return (
-      <ContentLayout title="Dashboard">
-        <Loading text="Loading dashboard..." />
+      <ContentLayout title="Home">
+        <Loading text="Loading..." />
       </ContentLayout>
     );
   }
 
   if (!user) {
     return (
-      <ContentLayout title="Dashboard">
+      <ContentLayout title="Home">
         <div className="flex items-center justify-center min-h-[200px]">
           <p className="text-muted-foreground">Please sign in to access the dashboard.</p>
         </div>
@@ -48,7 +48,7 @@ export default function DashboardPage() { // ← Cambio el nombre de la función
   const { settings, setSettings } = sidebar;
 
   return (
-    <ContentLayout title="Dashboard">
+    <ContentLayout title="Home">
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
@@ -67,7 +67,6 @@ export default function DashboardPage() { // ← Cambio el nombre de la función
         <div>
           <h1 className="text-2xl font-bold">Welcome, {user.firstName || 'User'}!</h1>
           <p className="text-muted-foreground mt-2">
-            {/* ← Corregir las comillas simples */}
             Here&apos;s what&apos;s happening with your account today.
           </p>
         </div>
@@ -79,7 +78,6 @@ export default function DashboardPage() { // ← Cambio el nombre de la función
               Email: {user.emailAddresses[0]?.emailAddress}
             </p>
             <p className="text-sm text-muted-foreground">
-              {/* ← Corregir el manejo de createdAt */}
               Joined: {user.createdAt 
                 ? new Intl.DateTimeFormat('en-US', {
                     year: 'numeric',
@@ -92,9 +90,8 @@ export default function DashboardPage() { // ← Cambio el nombre de la función
           
           <div className="p-4 border rounded-lg">
             <h3 className="font-semibold mb-2">Quick Stats</h3>
-            <p className="text-sm text-muted-foreground">Posts: 0</p>
-            <p className="text-sm text-muted-foreground">Categories: 0</p>
-            <p className="text-sm text-muted-foreground">Tags: 0</p>
+            <p className="text-sm text-muted-foreground">Templates: 0</p>
+            <p className="text-sm text-muted-foreground">Projects: 0</p>
           </div>
         </div>
 

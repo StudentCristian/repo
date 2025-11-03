@@ -105,10 +105,6 @@ Direct demo link: `https://shadcn-ui-sidebar.salimi.my`
 
 # **Commit changes**
 
-Aquí tienes una descripción corta y clara en español e inglés, junto con los comandos relevantes de Prisma:
-
----
-
 ### Cambios realizados
 
 - Se integró Clerk para autenticación de usuarios.
