@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { MenuIcon, PanelsTopLeft } from "lucide-react";
-
+import { MenuIcon } from "lucide-react";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Menu } from "@/components/admin-panel/menu";
 import {
@@ -27,8 +27,15 @@ export function SheetMenu() {
             asChild
           >
             <Link href="/dashboard" className="flex items-center gap-2">
-              <PanelsTopLeft className="w-6 h-6 mr-1" />
-              <SheetTitle className="font-bold text-lg">Brand</SheetTitle>
+              <div className="flex items-center justify-center">
+                <Avatar className="h-8 w-8 rounded-full">
+                  <AvatarImage src="/agentdocs.png" alt="AgentDocs logo" />
+                  <AvatarFallback className="rounded-lg bg-primary text-primary-foreground">
+                    AD
+                  </AvatarFallback>
+                </Avatar>
+              </div>
+              <SheetTitle className="font-bold text-lg">AgentDocs</SheetTitle>
             </Link>
           </Button>
         </SheetHeader>

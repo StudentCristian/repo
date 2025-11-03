@@ -2,10 +2,10 @@
 import { Menu } from "@/components/admin-panel/menu";
 import { SidebarToggle } from "@/components/admin-panel/sidebar-toggle";
 import { Button } from "@/components/ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useSidebar } from "@/hooks/use-sidebar";
 import { useStore } from "@/hooks/use-store";
 import { cn } from "@/lib/utils";
-import { PanelsTopLeft } from "lucide-react";
 import Link from "next/link";
 
 export function Sidebar() {
@@ -28,23 +28,34 @@ export function Sidebar() {
       >
         <Button
           className={cn(
-            "transition-transform ease-in-out duration-300 mb-1",
+            "transition-transform ease-in-out duration-300 mb-1 hover:bg-secondary/80",
             !getOpenState() ? "translate-x-1" : "translate-x-0"
           )}
           variant="link"
           asChild
         >
-          <Link href="/dashboard" className="flex items-center gap-2">
-            <PanelsTopLeft className="w-6 h-6 mr-1" />
+          <Link
+            href="/dashboard"
+            className="flex items-center gap-2 no-underline"
+          >
+            {/* Avatar/Logo sin efectos hover */}
+            <div className="flex items-center justify-center">
+              <Avatar className="h-8 w-8 rounded-full">
+                <AvatarImage src="/agentdocs.png" alt="AgentDocs logo" />
+                <AvatarFallback className="rounded-lg bg-primary text-primary-foreground">
+                  AD
+                </AvatarFallback>
+              </Avatar>
+            </div>
             <h1
               className={cn(
-                "font-bold text-lg whitespace-nowrap transition-[transform,opacity,display] ease-in-out duration-300",
+                "font-bold text-lg whitespace-nowrap transition-[transform,opacity,display,color] ease-in-out duration-300",
                 !getOpenState()
                   ? "-translate-x-96 opacity-0 hidden"
                   : "translate-x-0 opacity-100"
               )}
             >
-              Brand
+              AgentDocs
             </h1>
           </Link>
         </Button>

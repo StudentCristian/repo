@@ -20,21 +20,34 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger
 } from "@/components/ui/dropdown-menu";
+import { useUser, SignOutButton } from '@clerk/nextjs';
 
 export function UserNav() {
+  const { user } = useUser();
+
+  if (!user) {
+    return (
+      <Button variant="ghost" asChild>
+        <Link href="/sign-in">Sign In</Link>
+      </Button>
+    );
+  }
+
   return (
     <DropdownMenu>
       <TooltipProvider disableHoverableContent>
         <Tooltip delayDuration={100}>
-          <TooltipTrigger asChild>
+          <TooltipTrigger>
             <DropdownMenuTrigger asChild>
               <Button
                 variant="outline"
                 className="relative h-8 w-8 rounded-full"
               >
                 <Avatar className="h-8 w-8">
-                  <AvatarImage src="#" alt="Avatar" />
-                  <AvatarFallback className="bg-transparent">JD</AvatarFallback>
+                  <AvatarImage src={user.imageUrl} alt={user.fullName || ''} />
+                  <AvatarFallback className="bg-transparent">
+                    {user.firstName?.charAt(0) || user.emailAddresses[0]?.emailAddress?.charAt(0)}
+                  </AvatarFallback>
                 </Avatar>
               </Button>
             </DropdownMenuTrigger>
@@ -46,9 +59,11 @@ export function UserNav() {
       <DropdownMenuContent className="w-56" align="end" forceMount>
         <DropdownMenuLabel className="font-normal">
           <div className="flex flex-col space-y-1">
-            <p className="text-sm font-medium leading-none">John Doe</p>
+            <p className="text-sm font-medium leading-none">
+              {user.fullName}
+            </p>
             <p className="text-xs leading-none text-muted-foreground">
-              johndoe@example.com
+              {user.emailAddresses[0]?.emailAddress}
             </p>
           </div>
         </DropdownMenuLabel>
@@ -68,10 +83,12 @@ export function UserNav() {
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem className="hover:cursor-pointer" onClick={() => {}}>
-          <LogOut className="w-4 h-4 mr-3 text-muted-foreground" />
-          Sign out
-        </DropdownMenuItem>
+        <SignOutButton>
+          <DropdownMenuItem className="hover:cursor-pointer">
+            <LogOut className="w-4 h-4 mr-3 text-muted-foreground" />
+            Sign out
+          </DropdownMenuItem>
+        </SignOutButton>
       </DropdownMenuContent>
     </DropdownMenu>
   );

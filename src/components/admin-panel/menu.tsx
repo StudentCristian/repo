@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Ellipsis, LogOut } from "lucide-react";
 import { usePathname } from "next/navigation";
+import { SignOutButton, useUser } from '@clerk/nextjs';
 
 import { cn } from "@/lib/utils";
 import { getMenuList } from "@/lib/menu-list";
@@ -23,6 +24,7 @@ interface MenuProps {
 export function Menu({ isOpen }: MenuProps) {
   const pathname = usePathname();
   const menuList = getMenuList(pathname);
+  const { user } = useUser();
 
   return (
     <ScrollArea className="[&>div>div[style]]:!block">
@@ -59,9 +61,7 @@ export function Menu({ isOpen }: MenuProps) {
                           <TooltipTrigger asChild>
                             <Button
                               variant={
-                                (active === undefined &&
-                                  pathname.startsWith(href)) ||
-                                active
+                                (active === undefined && pathname === href) || active
                                   ? "secondary"
                                   : "ghost"
                               }
@@ -69,9 +69,7 @@ export function Menu({ isOpen }: MenuProps) {
                               asChild
                             >
                               <Link href={href}>
-                                <span
-                                  className={cn(isOpen === false ? "" : "mr-4")}
-                                >
+                                <span className={cn(isOpen === false ? "" : "mr-4")}>
                                   <Icon size={18} />
                                 </span>
                                 <p
@@ -88,9 +86,7 @@ export function Menu({ isOpen }: MenuProps) {
                             </Button>
                           </TooltipTrigger>
                           {isOpen === false && (
-                            <TooltipContent side="right">
-                              {label}
-                            </TooltipContent>
+                            <TooltipContent side="right">{label}</TooltipContent>
                           )}
                         </Tooltip>
                       </TooltipProvider>
@@ -102,10 +98,10 @@ export function Menu({ isOpen }: MenuProps) {
                         label={label}
                         active={
                           active === undefined
-                            ? pathname.startsWith(href)
+                            ? pathname === href
                             : active
                         }
-                        submenus={submenus}
+                        submenus={submenus || []}
                         isOpen={isOpen}
                       />
                     </div>
@@ -113,34 +109,39 @@ export function Menu({ isOpen }: MenuProps) {
               )}
             </li>
           ))}
-          <li className="w-full grow flex items-end">
-            <TooltipProvider disableHoverableContent>
-              <Tooltip delayDuration={100}>
-                <TooltipTrigger asChild>
-                  <Button
-                    onClick={() => {}}
-                    variant="outline"
-                    className="w-full justify-center h-10 mt-5"
-                  >
-                    <span className={cn(isOpen === false ? "" : "mr-4")}>
-                      <LogOut size={18} />
-                    </span>
-                    <p
-                      className={cn(
-                        "whitespace-nowrap",
-                        isOpen === false ? "opacity-0 hidden" : "opacity-100"
-                      )}
-                    >
-                      Sign out
-                    </p>
-                  </Button>
-                </TooltipTrigger>
-                {isOpen === false && (
-                  <TooltipContent side="right">Sign out</TooltipContent>
-                )}
-              </Tooltip>
-            </TooltipProvider>
-          </li>
+          
+          {/* Sign Out Button - Solo mostrar si el usuario está logueado */}
+          {user && (
+            <li className="w-full grow flex items-end">
+              <TooltipProvider disableHoverableContent>
+                <Tooltip delayDuration={100}>
+                  <TooltipTrigger>
+                    <SignOutButton>
+                      <Button
+                        variant="outline"
+                        className="w-full justify-center h-10 mt-5"
+                      >
+                        <span className={cn(isOpen === false ? "" : "mr-4")}>
+                          <LogOut size={18} />
+                        </span>
+                        <p
+                          className={cn(
+                            "whitespace-nowrap",
+                            isOpen === false ? "opacity-0 hidden" : "opacity-100"
+                          )}
+                        >
+                          Sign out
+                        </p>
+                      </Button>
+                    </SignOutButton>
+                  </TooltipTrigger>
+                  {isOpen === false && (
+                    <TooltipContent side="right">Sign out</TooltipContent>
+                  )}
+                </Tooltip>
+              </TooltipProvider>
+            </li>
+          )}
         </ul>
       </nav>
     </ScrollArea>

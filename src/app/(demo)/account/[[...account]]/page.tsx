@@ -1,6 +1,4 @@
-import Link from "next/link";
-
-import PlaceholderContent from "@/components/demo/placeholder-content";
+import { UserProfile } from "@clerk/nextjs";
 import { ContentLayout } from "@/components/admin-panel/content-layout";
 import {
   Breadcrumb,
@@ -10,6 +8,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator
 } from "@/components/ui/breadcrumb";
+import Link from "next/link";
 
 export default function AccountPage() {
   return (
@@ -33,7 +32,13 @@ export default function AccountPage() {
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
-      <PlaceholderContent />
+      
+      <div className="flex justify-center mt-6">
+        <UserProfile 
+          routing="path"
+          path="/account"
+        />
+      </div>
     </ContentLayout>
   );
 }

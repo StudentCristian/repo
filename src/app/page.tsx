@@ -2,11 +2,14 @@ import Link from "next/link";
 import Image from "next/image";
 import { PanelsTopLeft } from "lucide-react";
 import { ArrowRightIcon, GitHubLogoIcon } from "@radix-ui/react-icons";
+import { currentUser } from "@clerk/nextjs/server";
 
 import { Button } from "@/components/ui/button";
 import { ModeToggle } from "@/components/mode-toggle";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const user = await currentUser();
+
   return (
     <div className="flex flex-col min-h-screen">
       <header className="z-[50] sticky top-0 w-full bg-background/95 border-b backdrop-blur-sm dark:bg-black/[0.6] border-border/40">
@@ -31,6 +34,15 @@ export default function HomePage() {
               </Link>
             </Button>
             <ModeToggle />
+            {user ? (
+              <Button asChild>
+                <Link href="/dashboard">Dashboard</Link>
+              </Button>
+            ) : (
+              <Button asChild>
+                <Link href="/sign-in">Sign In</Link>
+              </Button>
+            )}
           </nav>
         </div>
       </header>
@@ -46,8 +58,8 @@ export default function HomePage() {
             </span>
             <div className="flex w-full items-center justify-center space-x-4 py-4 md:pb-6">
               <Button variant="default" asChild>
-                <Link href="/dashboard">
-                  Demo
+                <Link href={user ? "/dashboard" : "/sign-in"}>
+                  {user ? "Dashboard" : "Get Started"}
                   <ArrowRightIcon className="ml-2" />
                 </Link>
               </Button>

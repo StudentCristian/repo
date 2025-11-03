@@ -19,7 +19,7 @@ type Menu = {
   label: string;
   active?: boolean;
   icon: LucideIcon;
-  submenus?: Submenu[];
+  submenus: Submenu[];
 };
 
 type Group = {
@@ -35,6 +35,7 @@ export function getMenuList(pathname: string): Group[] {
         {
           href: "/dashboard",
           label: "Dashboard",
+          active: pathname === "/dashboard", // ← Explicitar el active
           icon: LayoutGrid,
           submenus: []
         }
@@ -46,27 +47,34 @@ export function getMenuList(pathname: string): Group[] {
         {
           href: "",
           label: "Posts",
+          active: pathname.startsWith("/posts"), // ← Explicitar el active
           icon: SquarePen,
           submenus: [
             {
               href: "/posts",
-              label: "All Posts"
+              label: "All Posts",
+              active: pathname === "/posts"
             },
             {
               href: "/posts/new",
-              label: "New Post"
+              label: "New Post",
+              active: pathname === "/posts/new"
             }
           ]
         },
         {
           href: "/categories",
           label: "Categories",
-          icon: Bookmark
+          active: pathname === "/categories", // ← Explicitar el active
+          icon: Bookmark,
+          submenus: []
         },
         {
           href: "/tags",
           label: "Tags",
-          icon: Tag
+          active: pathname === "/tags", // ← Explicitar el active
+          icon: Tag,
+          submenus: []
         }
       ]
     },
@@ -76,12 +84,16 @@ export function getMenuList(pathname: string): Group[] {
         {
           href: "/users",
           label: "Users",
-          icon: Users
+          active: pathname === "/users", // ← Explicitar el active
+          icon: Users,
+          submenus: []
         },
         {
           href: "/account",
           label: "Account",
-          icon: Settings
+          active: pathname.startsWith("/account"), // ← Explicitar el active
+          icon: Settings,
+          submenus: []
         }
       ]
     }

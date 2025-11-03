@@ -102,3 +102,45 @@ Direct demo link: `https://shadcn-ui-sidebar.salimi.my`
 #### Sheet menu
 
 <img src="/screenshots/screenshot-4.png" width="300">
+
+# **Commit changes**
+
+Aquí tienes una descripción corta y clara en español e inglés, junto con los comandos relevantes de Prisma:
+
+---
+
+### Cambios realizados
+
+- Se integró Clerk para autenticación de usuarios.
+- Se configuró Prisma y se conectó a una base de datos PostgreSQL en Neon.
+- Se creó un modelo básico de usuario en Prisma.
+- Se adaptaron las rutas de autenticación (`sign-in`, `sign-up`, `callback`) y el middleware para compatibilidad con Clerk.
+- Se corrigieron rutas catch-all para los componentes de Clerk (`SignIn`, `SignUp`, `UserProfile`).
+- Se ajustaron componentes y lógica para compatibilidad con React 19 y Next.js 14.
+- Se mejoró el manejo de errores y la estructura de carpetas.
+
+### Comandos Prisma utilizados
+
+```bash
+npx prisma generate
+npx prisma db push
+```
+
+---
+
+### Changes made
+
+- Integrated Clerk for user authentication.
+- Configured Prisma and connected to a PostgreSQL database on Neon.
+- Created a basic user model in Prisma.
+- Adapted authentication routes (`sign-in`, `sign-up`, `callback`) and middleware for Clerk compatibility.
+- Fixed catch-all routes for Clerk components (`SignIn`, `SignUp`, `UserProfile`).
+- Adjusted components and logic for React 19 and Next.js 14 compatibility.
+- Improved error handling and folder structure.
+
+### Prisma commands used
+
+```bash
+npx prisma generate
+npx prisma db push
+```
