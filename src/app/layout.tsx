@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
-import { ClerkProvider } from '@clerk/nextjs';
+import { ClerkProvider } from "@clerk/nextjs";
+import { Toaster } from "sonner"; // ← Agregar esta importación
 
 import "./globals.css";
 
@@ -46,6 +47,7 @@ export default function RootLayout({
         <body className={GeistSans.className}>
           <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
             {children}
+            <Toaster position="bottom-right" richColors /> {/* ← Agregar esta línea */}
           </ThemeProvider>
         </body>
       </html>
