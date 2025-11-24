@@ -66,7 +66,6 @@ export function TagsFilter({ filters, onFiltersChange }: TagsFilterProps) {
               {selectedCount}
             </span>
           )}
-          <ChevronDown className="ml-2 h-4 w-4" />
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-64 p-0" align="end">

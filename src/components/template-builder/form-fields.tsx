@@ -58,7 +58,7 @@ export function FormFields({ fields, onFieldsChange }: FormFieldsProps) {
     <Card>
       <CardHeader>
         <div className="flex justify-between items-center">
-          <CardTitle>Campos del Formulario</CardTitle>
+          <CardTitle>Campos de la Plantilla</CardTitle>
           <Button onClick={addField} size="sm">
             <Plus className="w-4 h-4 mr-2" />
             Añadir Campo

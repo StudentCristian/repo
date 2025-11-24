@@ -22,7 +22,7 @@ export default function NewTemplatePage() {
   const [formData, setFormData] = useState<TemplateFormData>({
     title: "Nueva Plantilla",
     description: "Describe lo que hará tu plantilla personalizada.",
-    selectedIcon: TEMPLATE_ICONS[0], // Libro por defecto
+    selectedIcon: TEMPLATE_ICONS[0], // Esto ahora apuntará al primer icono PNG
     tags: [],
     fields: []
   });

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image"; // ← AGREGAR esta importación
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -71,33 +72,53 @@ export function BasicInfoCard({
       <CardContent className="space-y-6">
         {/* Icono y Título - Layout mejorado */}
         <div className="space-y-4">
-          {/* Selector de Icono - Centrado */}
+          {/* Selector de Icono - ACTUALIZADO para imágenes PNG */}
           <div className="flex flex-col items-center space-y-3">
             <Label className="text-sm font-medium">Icono</Label>
             <Popover open={isIconPopoverOpen} onOpenChange={setIsIconPopoverOpen}>
               <PopoverTrigger asChild>
                 <Button
                   variant="outline"
-                  className="w-20 h-20 text-3xl p-0 border-2 border-dashed hover:border-primary/50"
+                  className="w-20 h-20 p-2 border-2 border-dashed hover:border-primary/50 bg-muted/30"
                 >
-                  {selectedIcon.emoji}
+                  <Image
+                    src={selectedIcon.src}
+                    alt={selectedIcon.label}
+                    width={56}
+                    height={56}
+                    className="object-contain"
+                  />
                 </Button>
               </PopoverTrigger>
-              <PopoverContent className="w-80">
-                <div className="grid grid-cols-6 gap-2 p-2">
-                  {TEMPLATE_ICONS.map((icon) => (
-                    <Button
-                      key={icon.label}
-                      variant="ghost"
-                      className="w-12 h-12 text-xl p-0 hover:bg-accent"
-                      onClick={() => handleIconSelect(icon)}
-                    >
-                      {icon.emoji}
-                    </Button>
-                  ))}
+              <PopoverContent className="w-96 max-h-80 overflow-y-auto">
+                <div className="p-2">
+                  <h4 className="font-medium mb-3 text-center">Selecciona un icono</h4>
+                  <div className="grid grid-cols-5 gap-3">
+                    {TEMPLATE_ICONS.map((icon) => (
+                      <Button
+                        key={icon.id}
+                        variant="ghost"
+                        className="w-16 h-16 p-2 hover:bg-accent border-2 border-transparent hover:border-primary/30 transition-all"
+                        onClick={() => handleIconSelect(icon)}
+                        title={icon.label}
+                      >
+                        <Image
+                          src={icon.src}
+                          alt={icon.label}
+                          width={48}
+                          height={48}
+                          className="object-contain"
+                        />
+                      </Button>
+                    ))}
+                  </div>
                 </div>
               </PopoverContent>
             </Popover>
+            {/* Nombre del icono seleccionado */}
+            <p className="text-xs text-muted-foreground text-center">
+              {selectedIcon.label}
+            </p>
           </div>
 
           {/* Título */}

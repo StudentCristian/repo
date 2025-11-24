@@ -36,8 +36,9 @@ export interface TemplateField {
 }
 
 export interface TemplateIcon {
-  emoji: string;
+  id: string;
   label: string;
+  src: string; // ← Cambiar de 'emoji' a 'src' para la ruta de la imagen
 }
 
 export interface TemplateBuilder {
@@ -56,28 +57,13 @@ export interface TemplateFormData {
   fields: TemplateField[];
 }
 
-// Lista de iconos disponibles
+// Actualizar la lista de iconos con las imágenes PNG
 export const TEMPLATE_ICONS: TemplateIcon[] = [
-  { emoji: '📚', label: 'Libro' },
-  { emoji: '🎯', label: 'Objetivo' },
-  { emoji: '✏️', label: 'Lápiz' },
-  { emoji: '🧪', label: 'Química' },
-  { emoji: '📝', label: 'Nota' },
-  { emoji: '🎨', label: 'Arte' },
-  { emoji: '🔬', label: 'Ciencia' },
-  { emoji: '📊', label: 'Gráfico' },
-  { emoji: '🏆', label: 'Premio' },
-  { emoji: '💡', label: 'Idea' },
-  { emoji: '📋', label: 'Formulario' },
-  { emoji: '🎪', label: 'Entretenimiento' },
-  { emoji: '📖', label: 'Lectura' },
-  { emoji: '🎵', label: 'Música' },
-  { emoji: '🌟', label: 'Estrella' },
-  { emoji: '🔥', label: 'Popular' },
-  { emoji: '⚡', label: 'Rápido' },
-  { emoji: '🚀', label: 'Avanzado' },
-  { emoji: '💬', label: 'Comunicación' },
-  { emoji: '🎭', label: 'Teatro' }
+  { id: "code", label: "Code", src: "/icon-form/icon-code.png" },
+  { id: "language", label: "Language", src: "/icon-form/icon-language.png" },
+  { id: "math", label: "Math", src: "/icon-form/icon-math.png" },
+  { id: "memo", label: "Memo", src: "/icon-form/icon-memo.png" },
+  { id: "science", label: "Science", src: "/icon-form/icon-science.png" },
 ];
 
 // Lista de etiquetas predefinidas

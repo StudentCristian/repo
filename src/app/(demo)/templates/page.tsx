@@ -1,6 +1,8 @@
 "use client";
+
 import Link from "next/link";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { ContentLayout } from "@/components/admin-panel/content-layout";
 import {
   Breadcrumb,
@@ -22,6 +24,8 @@ import { Template } from "@/types/template";
 import { toast } from "sonner";
 
 export default function TemplatesPage() {
+  const router = useRouter();
+  
   const {
     templates,
     filters,
@@ -45,41 +49,30 @@ export default function TemplatesPage() {
 
   // Handlers para las acciones de las plantillas
   const handleCreateTemplate = () => {
-    console.log("Crear nueva plantilla");
-    toast.success("Redirigiendo al editor de plantillas...");
-    // Aquí navegarías al editor de plantillas
-    // router.push('/templates/create');
+    console.log("Navegando al constructor de plantillas");
+    router.push('/templates/new');
   };
 
   const handleUseTemplate = (template: Template) => {
-    console.log("Usar plantilla:", template.title);
+    console.log("Usar plantilla:", template);
     toast.success(`Usando plantilla: ${template.title}`);
-    // Aquí navegarías al uso de la plantilla
-    // router.push(`/templates/${template.id}/use`);
   };
 
   const handleEditTemplate = (template: Template) => {
-    console.log("Editar plantilla:", template.title);
-    toast.success(`Editando plantilla: ${template.title}`);
-    // Aquí navegarías al editor con la plantilla cargada
-    // router.push(`/templates/${template.id}/edit`);
+    console.log("Editar plantilla:", template);
+    router.push(`/templates/${template.id}/edit`);
   };
 
   const handleDuplicateTemplate = (template: Template) => {
-    const newTemplate = duplicateTemplate(template.id);
-    if (newTemplate) {
-      toast.success(`Plantilla duplicada: ${newTemplate.title}`);
-    }
+    console.log("Duplicar plantilla:", template);
+    duplicateTemplate(template.id);
+    toast.success(`Plantilla duplicada: ${template.title}`);
   };
 
   const handleShareTemplate = (template: Template) => {
-    // Simular copia al portapapeles
-    const shareUrl = `${window.location.origin}/templates/${template.id}`;
-    navigator.clipboard.writeText(shareUrl).then(() => {
-      toast.success("Enlace copiado al portapapeles");
-    }).catch(() => {
-      toast.error("Error al copiar el enlace");
-    });
+    console.log("Compartir plantilla:", template);
+    navigator.clipboard.writeText(`${window.location.origin}/templates/${template.id}`);
+    toast.success("Enlace copiado al portapapeles");
   };
 
   const handleDeleteTemplate = (template: Template) => {
@@ -89,18 +82,19 @@ export default function TemplatesPage() {
     });
   };
 
-  const confirmDeleteTemplate = (template: Template) => {
+  const handleConfirmDelete = (template: Template) => {
     deleteTemplate(template.id);
     toast.success(`Plantilla eliminada: ${template.title}`);
+    setDeleteDialog({ open: false, template: null });
   };
 
   const handleToggleFavorite = (template: Template) => {
     toggleFavorite(template.id);
-    const message = template.isFavorite 
-      ? `Removido de favoritos: ${template.title}`
-      : `Agregado a favoritos: ${template.title}`;
-    toast.success(message);
+    const action = template.isFavorite ? "eliminada de" : "agregada a";
+    toast.success(`Plantilla ${action} favoritos`);
   };
+
+  const hasActiveFilters = filters.search || filters.selectedTags.length > 0 || filters.showFavorites;
 
   return (
     <ContentLayout title="Templates">
@@ -119,104 +113,131 @@ export default function TemplatesPage() {
         </BreadcrumbList>
       </Breadcrumb>
 
-      {/* Contenido principal */}
-      <div className="space-y-6 mt-6">
-        {/* 1. Cabecera con estadísticas */}
-        <div className="space-y-2">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-bold">Plantillas</h1>
-              <p className="text-muted-foreground">
-                Elige una plantilla o crea la tuya personalizada.
-              </p>
-            </div>
-            {/* Estadísticas */}
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <Badge variant="secondary">
-                {stats.filtered} de {stats.total}
-              </Badge>
-              {stats.hasActiveFilters && (
-                <Button 
-                  variant="ghost" 
-                  size="sm" 
-                  onClick={clearFilters}
-                  className="h-auto p-1 text-xs"
-                >
-                  Limpiar filtros
-                </Button>
-              )}
-            </div>
-          </div>
+      {/* 1. Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mt-6 mb-6">
+        <div>
+          <h1 className="text-2xl font-bold">Plantillas</h1>
+          <p className="text-muted-foreground">
+            Elige una plantilla o crea la tuya personalizada.
+          </p>
         </div>
-
-        {/* 2. Barra de Filtros */}
-        <div className="flex flex-col lg:flex-row lg:items-center gap-4">
-          {/* Buscador - Ocupa la mayoría del espacio */}
-          <div className="flex-1 min-w-0"> {/* ← min-w-0 previene overflow en flex */}
-            <SearchInput
-              value={filters.search}
-              onChange={updateSearch}
-              placeholder="Buscar por título, descripción o etiqueta..."
-            />
-          </div>
-
-          {/* Filtro de Etiquetas - Tamaño fijo */}
-          <div className="flex-shrink-0"> {/* ← flex-shrink-0 mantiene el tamaño del botón */}
-            <TagsFilter 
-              filters={filters}
-              onFiltersChange={updateFilters}
-            />
-          </div>
+        <div className="text-right">
+          <p className="text-2xl font-bold">{stats.filtered} de {stats.total}</p>
+          <p className="text-sm text-muted-foreground">plantillas</p>
         </div>
-
-        {/* 3. Cuadrícula de Plantillas */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {/* Tarjeta "Crear Nueva Plantilla" */}
-          <CreateTemplateCard onClick={handleCreateTemplate} />
-
-          {/* Plantillas existentes */}
-          {templates.map((template) => (
-            <TemplateCard
-              key={template.id}
-              template={template}
-              onUse={handleUseTemplate}
-              onEdit={handleEditTemplate}
-              onDuplicate={handleDuplicateTemplate}
-              onShare={handleShareTemplate}
-              onDelete={handleDeleteTemplate}
-              onToggleFavorite={handleToggleFavorite}
-            />
-          ))}
-        </div>
-
-        {/* Mensaje cuando no hay resultados */}
-        {templates.length === 0 && (
-          <div className="text-center py-12 space-y-4">
-            <div className="text-6xl opacity-20">🔍</div>
-            <div className="space-y-2">
-              <p className="text-lg font-medium">No se encontraron plantillas</p>
-              <p className="text-muted-foreground">
-                {stats.hasActiveFilters 
-                  ? "Intenta ajustar los filtros de búsqueda"
-                  : "Crea tu primera plantilla para empezar"
-                }
-              </p>
-            </div>
-            {stats.hasActiveFilters && (
-              <Button onClick={clearFilters} variant="outline">
-                Limpiar todos los filtros
-              </Button>
-            )}
-          </div>
-        )}
       </div>
 
-      {/* Dialog de confirmación para eliminar */}
+      {/* 2. Barra de Filtros */}
+      <div className="flex flex-col lg:flex-row lg:items-center gap-4 mb-6">
+        <div className="flex-1 min-w-0">
+          <SearchInput
+            value={filters.search}
+            onChange={updateSearch}
+            placeholder="Buscar por título, descripción o etiqueta..."
+          />
+        </div>
+        <div className="flex-shrink-0">
+          <TagsFilter 
+            filters={filters}
+            onFiltersChange={updateFilters}
+          />
+        </div>
+      </div>
+
+      {/* Filtros activos */}
+      {hasActiveFilters && (
+        <div className="flex items-center gap-2 mb-6">
+          <span className="text-sm text-muted-foreground">Filtros activos:</span>
+          
+          {filters.search && (
+            <Badge variant="secondary" className="gap-1">
+              Búsqueda: &ldquo;{filters.search}&rdquo;
+              <button
+                onClick={() => updateSearch("")}
+                className="ml-1 hover:bg-destructive/10 rounded-full"
+              >
+                ×
+              </button>
+            </Badge>
+          )}
+          
+          {filters.showFavorites && (
+            <Badge variant="secondary" className="gap-1">
+              Solo favoritos
+              <button
+                onClick={() => updateFilters({ ...filters, showFavorites: false })}
+                className="ml-1 hover:bg-destructive/10 rounded-full"
+              >
+                ×
+              </button>
+            </Badge>
+          )}
+          
+          {filters.selectedTags.map(tag => (
+            <Badge key={tag} variant="secondary" className="gap-1">
+              {tag}
+              <button
+                onClick={() => updateFilters({
+                  ...filters,
+                  selectedTags: filters.selectedTags.filter(t => t !== tag)
+                })}
+                className="ml-1 hover:bg-destructive/10 rounded-full"
+              >
+                ×
+              </button>
+            </Badge>
+          ))}
+          
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={clearFilters}
+            className="text-muted-foreground hover:text-foreground"
+          >
+            Limpiar todos
+          </Button>
+        </div>
+      )}
+
+      {/* 3. Cuadrícula de Plantillas */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <CreateTemplateCard onClick={handleCreateTemplate} />
+
+        {templates.map((template) => (
+          <TemplateCard
+            key={template.id}
+            template={template}
+            onUse={handleUseTemplate}
+            onEdit={handleEditTemplate}
+            onDuplicate={handleDuplicateTemplate}
+            onShare={handleShareTemplate}
+            onDelete={handleDeleteTemplate}
+            onToggleFavorite={handleToggleFavorite}
+          />
+        ))}
+      </div>
+
+      {/* No hay resultados */}
+      {templates.length === 0 && hasActiveFilters && (
+        <div className="text-center py-12">
+          <p className="text-lg text-muted-foreground mb-2">
+            No se encontraron plantillas
+          </p>
+          <p className="text-sm text-muted-foreground mb-4">
+            Intenta ajustar los filtros de búsqueda
+          </p>
+          <Button onClick={clearFilters} variant="outline">
+            Limpiar filtros
+          </Button>
+        </div>
+      )}
+
+      {/* Diálogo de confirmación de eliminación - CORREGIDO */}
       <DeleteConfirmDialog
         template={deleteDialog.template}
         open={deleteDialog.open}
-        onOpenChange={(open) => setDeleteDialog({ ...deleteDialog, open })}
-        onConfirm={confirmDeleteTemplate}
+        onOpenChange={(open) => setDeleteDialog(prev => ({ ...prev, open }))}
+        onConfirm={handleConfirmDelete}
       />
     </ContentLayout>
   );
